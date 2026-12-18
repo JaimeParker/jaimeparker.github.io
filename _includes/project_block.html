@@ -1,0 +1,26 @@
+{% assign project = include.project %}
+{% assign project_name = project.repo | split: '/' | last %}
+<article class="project-card">
+  <div class="project-head">
+    <h3 class="project-title">
+      <a class="external-link" href="https://github.com/{{ project.repo }}" target="_blank" rel="noopener">{{ project_name }}</a>
+    </h3>
+    <div class="project-badges">
+      {% if project.tag %}<span class="project-badge">{{ project.tag }}</span>{% endif %}
+      {% if project.lang %}<span class="project-badge project-badge-lang">{{ project.lang }}</span>{% endif %}
+    </div>
+  </div>
+  <p class="project-description">{{ project.description }}</p>
+  <div class="project-links">
+    <a class="external-link button is-small is-ghost" href="https://github.com/{{ project.repo }}" target="_blank" rel="noopener">
+      <span class="icon"><i class="fab fa-github"></i></span>
+      <span>GitHub</span>
+    </a>
+    {% if project.docs %}
+    <a class="external-link button is-small is-ghost" href="{{ project.docs }}" target="_blank" rel="noopener">
+      <span class="icon"><i class="fas fa-book"></i></span>
+      <span>Docs</span>
+    </a>
+    {% endif %}
+  </div>
+</article>

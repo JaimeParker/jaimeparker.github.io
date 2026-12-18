@@ -1,0 +1,375 @@
+---
+---
+
+@import "base";
+@import "nav";
+@import "dark";
+
+.title {
+    font-family: 'Google Sans';
+    font-weight: 700;
+}
+
+// Brand colors for the hero link-button icons.
+.hero .buttons .ai-google-scholar { color: #4285f4; }
+.hero .buttons .fa-envelope       { color: #1e3a5f; }
+.hero .buttons .fa-github         { color: #24292f; }
+.hero .buttons .fa-x-twitter      { color: #000; }
+
+.portrait {
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.portrait img {
+    display: block;
+    width: 100%;
+    transition: transform 0.5s ease;
+}
+
+.portrait:hover {
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+}
+
+.portrait:hover img {
+    transform: scale(1.03);
+}
+
+// Section dividers.
+.hr .container hr {
+    margin: 1.5rem 0;
+}
+
+// Smooth anchor jumps, clearing the sticky top nav.
+html { scroll-behavior: smooth; }
+
+#publication,
+#open-source {
+    scroll-margin-top: 70px;
+}
+
+.publication-block { scroll-margin-top: 76px; }
+
+// Publication venue badge.
+.venue-badge {
+    display: inline-block;
+    background: #1e3a5f;
+    color: #fff !important;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 80%;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.3em 0.85em;
+    border-radius: 0.35em;
+    margin-bottom: 0.6em;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.venue-badge-preprint {
+    background: #6b7280;
+}
+
+// "Featured" highlight for pinned publications.
+.featured-badge {
+    display: inline-block;
+    background: #c0392b;
+    color: #fff !important;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 78%;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0.28em 0.8em;
+    border-radius: 0.35em;
+    margin-bottom: 0.5em;
+    margin-right: 0.4em;
+    box-shadow: 0 1px 3px rgba(192, 57, 43, 0.25);
+}
+
+// Row above each cover holding the venue badge and optional preview toggle.
+.pub-badge-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45em;
+    margin-bottom: 0.6em;
+
+    .featured-badge,
+    .venue-badge {
+        margin-bottom: 0;
+        margin-right: 0;
+    }
+}
+
+.media-toggle {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.28em 0.8em;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 78%;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.6;
+    color: #0e7490;
+    background: #cffafe;
+    border: none;
+    border-radius: 0.35em;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(14, 116, 144, 0.12);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+    i { font-size: 0.9em; }
+
+    &:hover {
+        background: #a5f3fc;
+        transform: translateY(-1px);
+        box-shadow: 0 3px 8px rgba(14, 116, 144, 0.2);
+    }
+}
+
+.publication-block {
+    transition: transform 0.25s ease;
+    border-radius: 8px;
+
+    &:hover {
+        transform: translateY(-3px);
+    }
+
+    &:hover .publication-image {
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .publication-image {
+        transition: box-shadow 0.25s ease;
+    }
+
+    .publication-title {
+        width: fit-content;
+        margin: 0 !important;
+        font-weight: 600;
+        font-size: 110% !important;
+
+        a { color: #000; }
+        a:hover { text-decoration: underline; }
+    }
+
+    .publication-venue {
+        color: #555;
+        width: fit-content;
+        margin-top: 0;
+    }
+
+    .publication-awards-row {
+        margin-top: 0.35em;
+        line-height: 1.6;
+    }
+
+    .award-badge {
+        display: inline-block;
+        font-size: 82%;
+        font-weight: 700 !important;
+        color: #fff !important;
+        background: #c0392b !important;
+        border-radius: 0.3em;
+        padding: 0.15em 0.65em;
+        margin-right: 0.4em;
+        letter-spacing: 0.01em;
+        line-height: 1.5;
+    }
+
+    .publication-authors {
+        .author-block { color: #000; }
+        .author-me {
+            color: #000;
+            font-weight: 600;
+        }
+
+        a {
+            color: #000 !important;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    }
+
+    .publication-image {
+        border-radius: 2%;
+        width: 100%;
+        overflow: hidden;
+        font-size: 0;
+
+        img, video {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    .publication-mediacell {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        font-size: 0;
+
+        video {
+            display: none;
+        }
+    }
+
+    // Opt-in hover-zoom for cover images flagged with `zoom_on_hover: true`.
+    .publication-image.publication-zoom {
+        transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+        cursor: zoom-in;
+        transform-origin: center center;
+    }
+
+    .publication-image.publication-zoom:hover {
+        transform: scale(1.7);
+        position: relative;
+        z-index: 50;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .publication-description {
+        color: #333;
+        margin: 0.5em 0;
+    }
+
+    .publication-links {
+        margin: 0 !important;
+        margin-top: 0.5em !important;
+    }
+}
+
+// Open Source project cards: 2-column responsive grid.
+.project-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin-top: 1.25rem;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.15rem 1.25rem;
+    background: #f7f9fc;
+    border: 1px solid #e7ecf3;
+    border-left: 4px solid #1e3a5f;
+    border-radius: 14px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(30, 58, 95, 0.08);
+}
+
+.project-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.45rem;
+}
+
+.project-title {
+    margin: 0 !important;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 1.05rem !important;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.project-title a {
+    color: #1a2d45;
+    text-decoration: none;
+}
+
+.project-title a:hover {
+    color: #1e3a5f;
+    text-decoration: underline;
+}
+
+.project-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.project-badge {
+    display: inline-block;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 72%;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.25em 0.7em;
+    border-radius: 999px;
+    color: #1e3a5f;
+    background: #e8eef6;
+    border: 1px solid #d8e2ee;
+    white-space: nowrap;
+}
+
+.project-badge-lang {
+    color: #0e7490;
+    background: #e0f2f7;
+    border-color: #c8e8f0;
+}
+
+.project-description {
+    flex: 1 1 auto;
+    margin: 0 0 0.75rem;
+    color: #3b4654;
+    font-size: 95%;
+    line-height: 1.65;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 !important;
+}
+
+@media (max-width: 720px) {
+    .project-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+// Footer.
+.footer .footer-links a {
+    font-size: 25px;
+    color: #000;
+}
+
+.footer .footer-links {
+    margin-bottom: 0.5rem !important;
+}
+
+.footer-credit {
+    margin: 0.5rem 0 0 !important;
+    text-align: center;
+    color: #6b7280;
+    font-size: 82%;
+    line-height: 1.6;
+}
+
+.footer-credit a {
+    color: #4b5563;
+    text-decoration: underline;
+    text-decoration-color: rgba(75, 85, 99, 0.35);
+    text-underline-offset: 2px;
+}
+
+.footer-credit a:hover {
+    color: #1e3a5f;
+}

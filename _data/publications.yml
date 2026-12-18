@@ -1,0 +1,17 @@
+- id: RESC
+  year: 2025
+  title: "RESC: A Reinforcement Learning Based Search-to-Control Planning Framework for Agile Quadrotors"
+  authors:
+    - zhaohong
+    - wenxuan
+    - yinshuai
+    - peng
+  venue: "IEEE Robotics and Automation Letters (RA-L), Vol. 10, No. 9, pp. 9032–9039, 2025"
+  venue_short: "RA-L'25"
+  description: "RESC bridges visibility path searching and reinforcement learning control generation to directly account for quadrotor dynamics, enabling agile, time-efficient local planning in dense obstacle environments with lightweight onboard inference."
+  image: resc_fig.webp
+  link_web: "https://ieeexplore.ieee.org/document/11091396"
+  arxiv: "2408.00275"
+  github: "JaimeParker/resc-pilot"
+  video: "https://www.youtube.com/watch?v=efjKPxH79qk"
+  bilibili: "https://www.bilibili.com/video/BV13Z87zaE4x"

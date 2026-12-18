@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {% include theme-init.html %}
+
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ site.description | strip_newlines | escape }}">
+  <meta name="author" content="{{ site.name }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ site.description | strip_newlines | escape }}">
+  <meta property="og:image" content="{{ '/images/portrait.jpg' | absolute_url }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ site.title }}">
+  <meta name="twitter:description" content="{{ site.description | strip_newlines | escape }}">
+  <meta name="twitter:image" content="{{ '/images/portrait.jpg' | absolute_url }}">
+
+  <link rel="stylesheet" href="{{ '/css/fonts.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/css/academicons.min.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/css/icons.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/css/bulma.min.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/css/index.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+  <link rel="icon" href="{{ '/images/icon.png' | relative_url }}" type="image/png">
+  <link rel="apple-touch-icon" href="{{ '/images/icon.png' | relative_url }}">
+</head>
+
+<body>
+
+  {% include nav.html %}
+
+  <section class="hero" id="top">
+    <div class="hero-body container is-max-desktop">
+      <div class="columns is-vcentered">
+
+        <div class="column is-3">
+          <div class="portrait">
+            <picture>
+              <source srcset="{{ '/images/portrait.webp' | relative_url }}" type="image/webp">
+              <img src="{{ '/images/portrait.jpg' | relative_url }}" alt="{{ site.name }}" width="600" height="964">
+            </picture>
+          </div>
+        </div>
+
+        <div class="column">
+          <h1 class="title">
+            <b>Hi, I'm {{ site.name }}</b>
+          </h1>
+          <div class="content has-text-justified">
+            {{ site.description | markdownify }}
+            <div class="buttons">
+              <a class="external-link button is-light" href="mailto:{{ site.email }}">
+                <span class="icon"><i class="fas fa-envelope"></i></span>
+                <span>Email</span>
+              </a>
+
+              <a class="external-link button is-light" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">
+                <span class="icon"><i class="fab fa-github"></i></span>
+                <span>GitHub</span>
+              </a>
+
+              <a class="external-link button is-light" href="https://x.com/{{ site.twitter_username }}" target="_blank" rel="noopener">
+                <span class="icon"><i class="fab fa-x-twitter"></i></span>
+                <span>X</span>
+              </a>
+
+              {% if site.google_scholar %}
+              <a class="external-link button is-light" href="https://scholar.google.com/citations?user={{ site.google_scholar }}" target="_blank" rel="noopener">
+                <span class="icon"><i class="ai ai-google-scholar"></i></span>
+                <span>Scholar</span>
+              </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="hr">
+    <div class="container">
+      <hr>
+    </div>
+  </div>
+
+  <!-- Publication. -->
+  <section class="section" id="publication">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3">Publication</h2>
+      <div class="pub-list">
+        {% for publication in site.data.publications %}
+          {% include publication_block.html publication=publication %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <div class="hr">
+    <div class="container">
+      <hr>
+    </div>
+  </div>
+
+  <!-- Open Source. -->
+  <section class="section" id="open-source">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3">Open Source</h2>
+      <div class="project-cards">
+        {% for project in site.data.projects %}
+          {% include project_block.html project=project %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="content footer-links has-text-centered">
+        <a href="mailto:{{ site.email }}" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a class="external-link" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a class="external-link" href="https://x.com/{{ site.twitter_username }}" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+        {% if site.google_scholar %}
+        <a class="external-link" href="https://scholar.google.com/citations?user={{ site.google_scholar }}" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+        {% endif %}
+      </div>
+      <p class="footer-credit">
+        Template adapted from <a href="https://github.com/JIAjindou/jiajindou.github.io" target="_blank" rel="noopener">Jindou Jia</a> &amp; <a href="https://github.com/keunhong/keunhong.github.io" target="_blank" rel="noopener">Keunhong Park</a>, licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="{{ '/js/index.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+
+</body>
+
+</html>

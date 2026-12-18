@@ -1,0 +1,27 @@
+- repo: JaimeParker/rl-garden
+  docs: https://rl-garden.readthedocs.io/en/latest/
+  tag: Robot Learning
+  lang: Python
+  description: "PyTorch-native, GPU-first robot-learning framework supporting RL, imitation learning, and diffusion/flow policies across 55+ algorithms and sim-to-real backends."
+
+- repo: JaimeParker/real-world-rl
+  docs: https://real-world-rl.readthedocs.io/en/latest/
+  tag: Real-World RL
+  lang: Python
+  description: "Real-world RL orchestration split out of rl-garden, providing ActorLoop/LearnerLoop, Franka real-robot backend, and SERL/HIL-SERL training loops."
+
+- repo: JaimeParker/rlgarden-robot-infra
+  tag: Robot Control
+  lang: Python
+  description: "Robot hardware, communication, and control infrastructure split out of rl-garden, including impedance/pose controllers, Franka bridge, and teleoperation devices."
+
+- repo: JaimeParker/expnote
+  docs: https://expnote.readthedocs.io/en/latest/index.html
+  tag: Research CLI
+  lang: Python
+  description: "Local-first research experiment tracking CLI backed by SQLite for lightweight, offline-friendly logging and querying."
+
+- repo: JaimeParker/elegant-aerial-robotics
+  tag: Aerial Robotics
+  lang: Curated Notes
+  description: "Curated learning notes, tutorials, and technical resources on the engineering and craft of aerial robotics (空中机器人学习与研究)."
