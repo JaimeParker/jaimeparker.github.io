@@ -30,7 +30,7 @@
       sections.forEach(function (section) {
         if (section.offsetTop <= probe) current = section.id;
       });
-      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+      if (scrollY > 20 && window.innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
         current = sections[sections.length - 1].id;
       }
       setActive(current);

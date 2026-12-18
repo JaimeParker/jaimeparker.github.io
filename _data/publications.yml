@@ -10,6 +10,7 @@
   venue_short: "RA-L'25"
   description: "RESC bridges visibility path searching and reinforcement learning control generation to directly account for quadrotor dynamics, enabling agile, time-efficient local planning in dense obstacle environments with lightweight onboard inference."
   image: resc_fig.webp
+  dark: card
   link_web: "https://ieeexplore.ieee.org/document/11091396"
   arxiv: "2408.00275"
   github: "JaimeParker/resc-pilot"
