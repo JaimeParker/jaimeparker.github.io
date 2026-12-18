@@ -1,71 +1,81 @@
-// Sticky frosted-glass top navigation (homepage).
+// Sticky Apple-style translucent glass navigation.
 .site-nav {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .site-nav-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.7rem 1.25rem;
+    padding: 0.7rem 1.5rem;
 }
 
 .site-nav-brand {
-    font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-weight: 700;
-    font-size: 1.05rem;
-    color: #1a1a1a;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Google Sans", "Noto Sans", sans-serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    letter-spacing: -0.02em;
+    color: #1d1d1f;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: opacity 0.2s ease;
 
-    &:hover { color: #1e3a5f; }
+    &:hover {
+        color: #1d1d1f;
+        opacity: 0.7;
+    }
 }
 
 .site-nav-links {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 0.35rem;
 }
 
 .site-nav-links a {
-    font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #444;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Google Sans", "Noto Sans", sans-serif;
+    font-size: 0.86rem;
+    font-weight: 500;
+    letter-spacing: -0.008em;
+    color: #6e6e73;
     text-decoration: none;
-    padding: 0.15em 0;
-    border-bottom: 2px solid transparent;
-    transition: color 0.2s ease, border-color 0.2s ease;
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    border-bottom: none;
+    transition: color 0.2s cubic-bezier(0.25, 0.1, 0.25, 1), background-color 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
 
-    &:hover { color: #1e3a5f; }
+    &:hover {
+        color: #1d1d1f;
+        background: rgba(0, 0, 0, 0.045);
+    }
 
     &.is-active {
-        color: #1e3a5f;
-        border-bottom-color: #1e3a5f;
+        color: #1d1d1f;
+        background: rgba(0, 0, 0, 0.065);
+        font-weight: 600;
     }
 }
 
-// Light / dark switch: a round outlined button; moon in light, sun in dark.
+// Light / dark theme toggle button.
 .site-nav-theme {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
-    margin-left: -0.6rem;
+    width: 32px;
+    height: 32px;
+    margin-left: 0.45rem;
     padding: 0;
-    border: 1px solid #c9d3df;
+    border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 50%;
-    background: transparent;
-    color: #1e3a5f;
+    background: rgba(0, 0, 0, 0.035);
+    color: #1d1d1f;
     cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s cubic-bezier(0.25, 0.1, 0.25, 1), color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 
     svg {
         width: 15px;
@@ -80,9 +90,10 @@
     .theme-icon-sun { display: none; }
 
     &:hover {
-        background: #1e3a5f;
-        border-color: #1e3a5f;
-        color: #fff;
+        background: #1d1d1f;
+        border-color: #1d1d1f;
+        color: #ffffff;
+        transform: scale(1.05);
     }
 }
 
@@ -91,11 +102,17 @@ html[data-theme="dark"] .site-nav-theme {
     .theme-icon-sun { display: block; }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
     .site-nav-inner {
         flex-direction: column;
-        gap: 0.45rem;
-        padding: 0.6rem 1rem;
+        gap: 0.5rem;
+        padding: 0.65rem 1rem;
     }
-    .site-nav-links { gap: 1.1rem; }
+    .site-nav-links {
+        gap: 0.2rem;
+    }
+    .site-nav-links a {
+        padding: 0.28rem 0.65rem;
+        font-size: 0.84rem;
+    }
 }

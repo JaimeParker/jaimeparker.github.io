@@ -1,3 +1,29 @@
+// Base typography & Apple-inspired system defaults.
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
 body {
-  font-family: "Noto Sans", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Google Sans", "Noto Sans", "Helvetica Neue", sans-serif;
+    color: #1d1d1f;
+    background-color: #ffffff;
+    line-height: 1.65;
+}
+
+::selection {
+    background: rgba(0, 113, 227, 0.16);
+    color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }

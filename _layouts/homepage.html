@@ -54,9 +54,9 @@
 
         <div class="column">
           <h1 class="title">
-            <b>Hi, I'm {{ site.name }}</b>
+            <b>{{ site.name }}</b>
           </h1>
-          <div class="content has-text-justified">
+          <div class="content hero-bio">
             {{ site.description | markdownify }}
             <div class="buttons">
               <a class="external-link button is-light" href="mailto:{{ site.email }}">

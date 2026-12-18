@@ -6,98 +6,169 @@
 @import "dark";
 
 .title {
-    font-family: 'Google Sans';
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Google Sans", "Noto Sans", sans-serif;
     font-weight: 700;
+    letter-spacing: -0.028em;
+    color: #1d1d1f;
 }
 
-// Brand colors for the hero link-button icons.
-.hero .buttons .ai-google-scholar { color: #4285f4; }
-.hero .buttons .fa-envelope       { color: #1e3a5f; }
-.hero .buttons .fa-github         { color: #24292f; }
-.hero .buttons .fa-x-twitter      { color: #000; }
+// Hero section.
+.hero-body {
+    padding: 4.25rem 1.5rem 3rem;
+}
+
+.hero .columns {
+    gap: 1.5rem;
+}
+
+.hero .title {
+    font-size: 2.4rem;
+    line-height: 1.12;
+    letter-spacing: -0.032em;
+    margin-bottom: 0.9rem !important;
+}
+
+.hero-bio p {
+    font-size: 1.03rem;
+    line-height: 1.7;
+    color: #424245;
+    max-width: 58ch;
+    margin-bottom: 1.35rem;
+}
+
+.hero .buttons {
+    gap: 0.5rem;
+    margin-bottom: 0 !important;
+}
+
+.hero .buttons .button.is-light {
+    height: auto;
+    padding: 0.48em 1.05em;
+    margin: 0 !important;
+    border-radius: 999px;
+    background: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    color: #1d1d1f;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: -0.008em;
+    transition: background-color 0.2s cubic-bezier(0.25, 0.1, 0.25, 1),
+                border-color 0.2s ease,
+                transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.2s ease;
+
+    &:hover {
+        background: #ebebef;
+        border-color: rgba(0, 0, 0, 0.1);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+}
+
+// Brand colors for hero link-button icons.
+.hero .buttons .ai-google-scholar { color: #0071e3; }
+.hero .buttons .fa-envelope       { color: #0071e3; }
+.hero .buttons .fa-github         { color: #1d1d1f; }
+.hero .buttons .fa-x-twitter      { color: #1d1d1f; }
 
 .portrait {
     overflow: hidden;
-    border-radius: 8px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.14),
+                0 4px 12px -2px rgba(0, 0, 0, 0.06);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: #{"4 / 5"};
+        object-fit: cover;
+        object-position: center 18%;
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.18),
+                    0 6px 16px -4px rgba(0, 0, 0, 0.08);
+
+        img {
+            transform: scale(1.03);
+        }
+    }
 }
 
-.portrait img {
-    display: block;
-    width: 100%;
-    aspect-ratio: #{"4 / 5"};
-    object-fit: cover;
-    object-position: center 18%;
-    transition: transform 0.5s ease;
+// Hairline dividers & section spacing.
+.hr .container {
+    max-width: 960px;
+    padding: 0 1.5rem;
 }
 
-.portrait:hover {
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
-}
-
-.portrait:hover img {
-    transform: scale(1.03);
-}
-
-// Section dividers.
 .hr .container hr {
-    margin: 1.5rem 0;
+    height: 1px;
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0.07);
 }
 
-// Smooth anchor jumps, clearing the sticky top nav.
-html { scroll-behavior: smooth; }
+.section {
+    padding: 2.85rem 1.5rem;
+}
+
+.section > .container > .title.is-3 {
+    font-size: 1.55rem;
+    font-weight: 600;
+    letter-spacing: -0.024em;
+    margin-bottom: 1.5rem;
+}
 
 #publication,
 #open-source {
-    scroll-margin-top: 70px;
+    scroll-margin-top: 68px;
 }
 
-.publication-block { scroll-margin-top: 76px; }
+.publication-block {
+    scroll-margin-top: 76px;
+}
 
-// Publication venue badge.
+// Publication venue badge (Apple soft tinted pill).
 .venue-badge {
     display: inline-block;
-    background: #1e3a5f;
-    color: #fff !important;
-    font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-size: 80%;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    padding: 0.3em 0.85em;
-    border-radius: 0.35em;
-    margin-bottom: 0.6em;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    background: rgba(0, 113, 227, 0.1);
+    color: #0071e3 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Google Sans", sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    padding: 0.28em 0.8em;
+    border-radius: 999px;
+    margin-bottom: 0.65em;
 }
 
 .venue-badge-preprint {
-    background: #6b7280;
+    background: rgba(110, 110, 115, 0.12);
+    color: #515154 !important;
 }
 
-// "Featured" highlight for pinned publications.
 .featured-badge {
     display: inline-block;
-    background: #c0392b;
-    color: #fff !important;
-    font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-size: 78%;
-    font-weight: 700;
-    letter-spacing: 0.05em;
+    background: rgba(255, 59, 48, 0.12);
+    color: #d70015 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Google Sans", sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
     padding: 0.28em 0.8em;
-    border-radius: 0.35em;
-    margin-bottom: 0.5em;
-    margin-right: 0.4em;
-    box-shadow: 0 1px 3px rgba(192, 57, 43, 0.25);
+    border-radius: 999px;
 }
 
-// Row above each cover holding the venue badge and optional preview toggle.
 .pub-badge-row {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 0.45em;
-    margin-bottom: 0.6em;
+    margin-bottom: 0.7em;
 
     .featured-badge,
     .venue-badge {
@@ -112,104 +183,135 @@ html { scroll-behavior: smooth; }
     align-items: center;
     gap: 0.35em;
     padding: 0.28em 0.8em;
-    font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-size: 78%;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    line-height: 1.6;
-    color: #0e7490;
-    background: #cffafe;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Google Sans", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #0071e3;
+    background: rgba(0, 113, 227, 0.1);
     border: none;
-    border-radius: 0.35em;
+    border-radius: 999px;
     cursor: pointer;
-    box-shadow: 0 1px 2px rgba(14, 116, 144, 0.12);
-    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 
-    i { font-size: 0.9em; }
+    i { font-size: 0.85em; }
 
     &:hover {
-        background: #a5f3fc;
+        background: rgba(0, 113, 227, 0.18);
         transform: translateY(-1px);
-        box-shadow: 0 3px 8px rgba(14, 116, 144, 0.2);
     }
 }
 
+// Publication card (Apple Bento surface).
 .publication-block {
-    transition: transform 0.25s ease;
-    border-radius: 8px;
+    margin: 0 !important;
+    padding: 1.35rem 1.15rem;
+    background: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 22px;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.25s ease,
+                border-color 0.25s ease;
 
     &:hover {
         transform: translateY(-3px);
+        background: #fbfbfd;
+        border-color: rgba(0, 0, 0, 0.08);
+        box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.12),
+                    0 4px 12px -4px rgba(0, 0, 0, 0.05);
     }
 
     &:hover .publication-image {
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+        box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.16);
     }
 
-    .publication-image {
-        transition: box-shadow 0.25s ease;
+    &:hover .publication-image:not(.publication-zoom) img {
+        transform: scale(1.025);
     }
 
     .publication-title {
         width: fit-content;
-        margin: 0 !important;
+        margin: 0 0 0.4rem !important;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Google Sans", sans-serif;
         font-weight: 600;
-        font-size: 110% !important;
+        font-size: 1.14rem !important;
+        line-height: 1.38;
+        letter-spacing: -0.018em;
 
-        a { color: #000; }
-        a:hover { text-decoration: underline; }
+        a {
+            color: #1d1d1f;
+            transition: color 0.2s ease;
+        }
+        a:hover {
+            color: #0071e3;
+            text-decoration: none;
+        }
+    }
+
+    .publication-authors {
+        font-size: 0.92rem;
+        line-height: 1.55;
+        margin-bottom: 0.2rem;
+
+        .author-block { color: #515154; }
+        .author-me {
+            color: #1d1d1f;
+            font-weight: 600;
+        }
+
+        a {
+            color: #515154 !important;
+            transition: color 0.2s ease;
+        }
+
+        .author-me a {
+            color: #1d1d1f !important;
+        }
+
+        a:hover {
+            color: #0071e3 !important;
+            text-decoration: none;
+        }
     }
 
     .publication-venue {
-        color: #555;
+        color: #6e6e73;
+        font-size: 0.87rem;
         width: fit-content;
-        margin-top: 0;
+        margin-top: 0.1rem;
     }
 
     .publication-awards-row {
-        margin-top: 0.35em;
+        margin-top: 0.45em;
         line-height: 1.6;
     }
 
     .award-badge {
         display: inline-block;
-        font-size: 82%;
-        font-weight: 700 !important;
-        color: #fff !important;
-        background: #c0392b !important;
-        border-radius: 0.3em;
-        padding: 0.15em 0.65em;
+        font-size: 0.76rem;
+        font-weight: 600 !important;
+        color: #d70015 !important;
+        background: rgba(255, 59, 48, 0.12) !important;
+        border-radius: 999px;
+        padding: 0.2em 0.7em;
         margin-right: 0.4em;
-        letter-spacing: 0.01em;
-        line-height: 1.5;
-    }
-
-    .publication-authors {
-        .author-block { color: #000; }
-        .author-me {
-            color: #000;
-            font-weight: 600;
-        }
-
-        a {
-            color: #000 !important;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
     }
 
     .publication-image {
-        border-radius: 2%;
+        border-radius: 14px;
         width: 100%;
         overflow: hidden;
         font-size: 0;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
 
         img, video {
             display: block;
             width: 100%;
             height: auto;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
     }
 
@@ -224,81 +326,127 @@ html { scroll-behavior: smooth; }
         }
     }
 
-    // Opt-in hover-zoom for cover images flagged with `zoom_on_hover: true`.
+    // Opt-in hover-zoom for cover images flagged with `zoom_on_hover: true`
+    // (replicated from JIAjindou's template with Apple spring easing).
     .publication-image.publication-zoom {
-        transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+        position: relative;
         cursor: zoom-in;
-        transform-origin: center center;
+        transform-origin: left center;
+        transition: transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1),
+                    box-shadow 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .publication-image.publication-zoom:hover {
-        transform: scale(1.7);
-        position: relative;
+        transform: scale(1.6);
         z-index: 50;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.28),
+                    0 8px 20px -6px rgba(0, 0, 0, 0.14);
+    }
+
+    @media (max-width: 768px) {
+        .publication-image.publication-zoom {
+            transform-origin: center center;
+        }
+        .publication-image.publication-zoom:hover {
+            transform: scale(1.06);
+        }
     }
 
     .publication-description {
-        color: #333;
-        margin: 0.5em 0;
+        color: #424245;
+        font-size: 0.93rem;
+        line-height: 1.65;
+        margin: 0.7rem 0 0.95rem;
     }
 
     .publication-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
         margin: 0 !important;
-        margin-top: 0.5em !important;
+    }
+
+    .publication-links .button.is-ghost {
+        height: auto;
+        margin: 0 !important;
+        padding: 0.36em 0.88em;
+        border-radius: 999px !important;
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        color: #0071e3;
+        font-size: 0.8rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 0.2s cubic-bezier(0.25, 0.1, 0.25, 1),
+                    color 0.2s ease,
+                    border-color 0.2s ease,
+                    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+
+        &:hover {
+            background: #0071e3;
+            border-color: #0071e3;
+            color: #ffffff;
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
     }
 }
 
-// Open Source project cards: 2-column responsive grid.
+// Open Source project cards: balanced 2x2 Apple Bento grid.
 .project-cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.15rem;
-    margin-top: 1.25rem;
+    gap: 1.25rem;
 }
 
 .project-card {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    padding: 1.15rem 1.25rem;
-    background: #f7f9fc;
-    border: 1px solid #e7ecf3;
-    border-left: 4px solid #1e3a5f;
-    border-radius: 14px;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
+    padding: 1.45rem 1.5rem;
+    background: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 20px;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.25s ease,
+                border-color 0.25s ease;
 
-.project-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(30, 58, 95, 0.08);
+    &:hover {
+        transform: translateY(-3px);
+        background: #fbfbfd;
+        border-color: rgba(0, 0, 0, 0.08);
+        box-shadow: 0 20px 38px -16px rgba(0, 0, 0, 0.11),
+                    0 4px 12px -4px rgba(0, 0, 0, 0.05);
+    }
 }
 
 .project-head {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 0.5rem 0.75rem;
-    margin-bottom: 0.45rem;
+    gap: 0.45rem 0.75rem;
+    margin-bottom: 0.65rem;
 }
 
 .project-title {
     margin: 0 !important;
-    font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-size: 1.05rem !important;
-    font-weight: 700;
-    line-height: 1.35;
-}
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Google Sans", sans-serif;
+    font-size: 1.08rem !important;
+    font-weight: 600;
+    letter-spacing: -0.018em;
+    line-height: 1.3;
 
-.project-title a {
-    color: #1a2d45;
-    text-decoration: none;
-}
+    a {
+        color: #1d1d1f;
+        text-decoration: none;
+        transition: color 0.2s ease;
 
-.project-title a:hover {
-    color: #1e3a5f;
-    text-decoration: underline;
+        &:hover {
+            color: #0071e3;
+        }
+    }
 }
 
 .project-badges {
@@ -309,70 +457,119 @@ html { scroll-behavior: smooth; }
 
 .project-badge {
     display: inline-block;
-    font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-size: 72%;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    padding: 0.25em 0.7em;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Google Sans", sans-serif;
+    font-size: 0.71rem;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    padding: 0.26em 0.72em;
     border-radius: 999px;
-    color: #1e3a5f;
-    background: #e8eef6;
-    border: 1px solid #d8e2ee;
+    color: #515154;
+    background: rgba(0, 0, 0, 0.05);
     white-space: nowrap;
 }
 
 .project-badge-lang {
-    color: #0e7490;
-    background: #e0f2f7;
-    border-color: #c8e8f0;
+    color: #0071e3;
+    background: rgba(0, 113, 227, 0.1);
 }
 
 .project-description {
     flex: 1 1 auto;
-    margin: 0 0 0.75rem;
-    color: #3b4654;
-    font-size: 95%;
-    line-height: 1.65;
+    margin: 0 0 1.05rem;
+    color: #515154;
+    font-size: 0.91rem;
+    line-height: 1.62;
 }
 
 .project-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.45rem;
     margin: 0 !important;
+
+    .button.is-ghost {
+        height: auto;
+        margin: 0 !important;
+        padding: 0.36em 0.88em;
+        border-radius: 999px !important;
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        color: #1d1d1f;
+        font-size: 0.8rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 0.2s cubic-bezier(0.25, 0.1, 0.25, 1),
+                    color 0.2s ease,
+                    border-color 0.2s ease,
+                    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+
+        &:hover {
+            background: #0071e3;
+            border-color: #0071e3;
+            color: #ffffff;
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+    }
 }
 
 @media (max-width: 720px) {
+    .hero-body {
+        padding: 2.75rem 1.25rem 2.25rem;
+    }
+    .hero .title {
+        font-size: 2rem;
+    }
+    .portrait {
+        max-width: 220px;
+    }
     .project-cards {
         grid-template-columns: 1fr;
     }
 }
 
 // Footer.
-.footer .footer-links a {
-    font-size: 25px;
-    color: #000;
+.footer {
+    margin-top: 2rem;
+    padding: 2.5rem 1.5rem 3rem;
+    background: #f5f5f7;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .footer .footer-links {
-    margin-bottom: 0.5rem !important;
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-bottom: 0.85rem !important;
+
+    a {
+        font-size: 20px;
+        color: #6e6e73;
+        transition: color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+
+        &:hover {
+            color: #1d1d1f;
+            transform: translateY(-1px);
+        }
+    }
 }
 
 .footer-credit {
-    margin: 0.5rem 0 0 !important;
+    margin: 0 !important;
     text-align: center;
-    color: #6b7280;
-    font-size: 82%;
+    color: #86868b;
+    font-size: 0.78rem;
     line-height: 1.6;
 }
 
 .footer-credit a {
-    color: #4b5563;
+    color: #515154;
     text-decoration: underline;
-    text-decoration-color: rgba(75, 85, 99, 0.35);
+    text-decoration-color: rgba(81, 81, 84, 0.3);
     text-underline-offset: 2px;
-}
+    transition: color 0.2s ease;
 
-.footer-credit a:hover {
-    color: #1e3a5f;
+    &:hover {
+        color: #0071e3;
+    }
 }

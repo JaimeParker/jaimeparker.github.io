@@ -10,11 +10,6 @@
   lang: Python
   description: "Real-world RL orchestration split out of rl-garden, providing ActorLoop/LearnerLoop, Franka real-robot backend, and SERL/HIL-SERL training loops."
 
-- repo: JaimeParker/rlgarden-robot-infra
-  tag: Robot Control
-  lang: Python
-  description: "Robot hardware, communication, and control infrastructure split out of rl-garden, including impedance/pose controllers, Franka bridge, and teleoperation devices."
-
 - repo: JaimeParker/expnote
   docs: https://expnote.readthedocs.io/en/latest/index.html
   tag: Research CLI
