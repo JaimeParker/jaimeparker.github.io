@@ -6,7 +6,7 @@
     - wenxuan
     - yinshuai
     - peng
-  venue: "IEEE Robotics and Automation Letters (RA-L), Vol. 10, No. 9, pp. 9032–9039, 2025"
+  venue: "IEEE Robotics and Automation Letters (RA-L)"
   venue_short: "RA-L'25"
   description: "RESC bridges visibility path searching and reinforcement learning control generation to directly account for quadrotor dynamics, enabling agile, time-efficient local planning in dense obstacle environments with lightweight onboard inference."
   image: resc_fig.webp
